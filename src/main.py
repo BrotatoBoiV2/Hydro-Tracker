@@ -1,5 +1,3 @@
-#!../.hydro.venv/bin/python
-
 from datetime import datetime
 import json
 from pathlib import Path

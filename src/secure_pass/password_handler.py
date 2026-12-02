@@ -33,10 +33,12 @@ If not, see <https://www.gnu.org/licenses/>
 # ~ Standard Imports. ~ #
 import base64
 import os
+from pathlib import Path
 
 # ~ Third-Party Imports. ~ #
 from argon2.low_level import hash_secret_raw, Type
 from dotenv import load_dotenv
+
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 
 
@@ -72,8 +74,8 @@ class SecurePass:
                 None
         """
 
-        # ~ Load the dotenv file. ~ #
-        load_dotenv()
+        # ~ Load the salt file. ~ #
+        load_dotenv(dotenv_path=Path("~/.hydro/.salt").expanduser())
 
         # ~ Initialize the variables. ~ #
         self.nonce_handler = nonce_handler

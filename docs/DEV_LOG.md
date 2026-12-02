@@ -171,4 +171,3 @@
 
 ## TO-DO
 
-***[!!!]*** Write and connect the daemon panel.
