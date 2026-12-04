@@ -167,6 +167,14 @@
     as included a live usage updating functionality.
   - Need to clean the warnings and make updating more
     responsive and have it display progress.
+
+---
+
+### 2026/12/04
+
+* 15:55
+  - Included the service daemon creator with the timer.
+
 ---
 
 ## TO-DO

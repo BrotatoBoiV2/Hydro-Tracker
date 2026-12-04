@@ -48,6 +48,8 @@ import base64
 import keyring
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 
+from utils import log_to_file
+
 
 class ClientHash:
     """
@@ -178,7 +180,7 @@ class PasswordClient:
 
         # ~ Attempt to launch the Tor process. ~ #
         try:
-            print("Launching background Tor client... Please wait.")
+            # print("Launching background Tor client... Please wait.")
             tor_process = stem.process.launch_tor_with_config(
                 config={
                     'SocksPort': str(self.onion_port),
@@ -187,13 +189,13 @@ class PasswordClient:
                 take_ownership=True
             )
             
-            print("Tor connected. Waiting for circuits to stabilize...")
+            # print("Tor connected. Waiting for circuits to stabilize...")
             sleep(20)
             
             return tor_process
 
         except Exception as e:
-            print(f"Error with Tor: {e}")
+            log_to_file(f"Error with Tor: {e}")
             exit(1)
 
     def stop_client(self, timeout: float = 5.0) -> None:

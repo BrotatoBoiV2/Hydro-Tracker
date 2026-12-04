@@ -2,6 +2,8 @@ from datetime import datetime
 import json
 from pathlib import Path
 import sys
+import subprocess as sp
+import getpass
 
 from textual import on
 from textual.app import App, ComposeResult
@@ -13,10 +15,13 @@ from whenever import Time
 
 from data_handler import BASE_DIR, obtain_data, clean_data
 from password_client import PasswordClient, LocalCryptograph, ClientHash
+from utils import log_to_file
 
 LOCAL_HASH  = ClientHash().client_hash
 PASS_CLIENT = PasswordClient()
 CRYPTOGRAPH = LocalCryptograph()
+SYSTEMD_PATH = Path("~/.config/systemd/user").expanduser()
+
 
 
 class TrackerApp(App):
@@ -77,6 +82,7 @@ class TrackerApp(App):
         Binding("left", "prev_record", "Previous Record"),
         Binding("right", "next_record", "Next Record"),
         Binding("ctrl+s", "toggle_settings", "Toggle Settings"),
+        Binding("ctrl+l", "toggle_logs", "Toggle Logs"),
         Binding("ctrl+u", "update_data", "Update Hydro Data"),
     ]
     AUTO_FOCUS = None
@@ -90,6 +96,7 @@ class TrackerApp(App):
         self.record_count = len(self.record_list)
         self.current_record_index = max(0, self.record_count - 1)
         self.config_file = BASE_DIR / "config.json"
+        self.log_file = BASE_DIR / "program.log"
         self.config = self._get_config()
         self.menu = "tracker"
         self.execution_file = exec_file
@@ -116,6 +123,47 @@ class TrackerApp(App):
 
         self.update_record_view()
 
+    def create_daemon(self, time, exec_file):
+        user = getpass.getuser()
+        service_content = f"""
+[Unit]
+Description=Obtains hydro data and cleans it for processing.
+After=network.target
+
+[Service]
+Type=oneshot
+ExecStart={exec_file} --update
+        """
+        timer_content = f"""
+[Unit]
+Description=Timer for the Hydro Tracker Daemon caller.
+
+[Timer]
+# Schedule configuration
+OnCalendar=*-*-* {time}
+Persistent=true
+
+[Install]
+WantedBy=default.target
+        """
+
+        Path(SYSTEMD_PATH).mkdir(parents=True, exist_ok=True)
+        sp.run(["loginctl", "show-user", user, "-p", "Linger"])
+
+        with open(f'{SYSTEMD_PATH}/hydro-tracker.service', "w") as file:
+            file.write(service_content)
+        
+        with open(f'{SYSTEMD_PATH}/hydro-tracker.timer', 'w') as file:
+            file.write(timer_content)
+
+        try:
+            sp.run(["systemctl", "--user", "daemon-reload"], check=True)
+            sp.run(["systemctl", "--user", "enable", "--now", "hydro-tracker.timer"], check=True)
+            # systemctl --user list-timers
+
+        except sp.CalledProcessError as e:
+            print("Systemd error:", e.stderr)
+
     @on(Button.Pressed, "#save-btn")
     def save_config(self) -> None:
         login_email = self.query_one("#login-email").value
@@ -133,6 +181,7 @@ class TrackerApp(App):
             json.dump(data, file, indent=4)
 
         self._get_config()
+        self.create_daemon(refresh_time, self.execution_file)
         
     def compose(self) -> ComposeResult:
         yield Header()
@@ -168,6 +217,9 @@ class TrackerApp(App):
                     yield TimePicker(Time(refresh_time), id="refresh-time")
 
                 yield Button("Save!", id="save-btn", variant="primary")
+
+            with Container(id="logs"):
+                yield Static(id="log-area")
 
         yield Footer()
 
@@ -212,6 +264,15 @@ class TrackerApp(App):
             f"\t\t\tCurrent Data\nCost: ${self.cost}\t\t\t\t\tUsage: {self.usage}kWh"
         )
 
+    def update_log_view(self):
+        log_area = self.query_one("#log-area", Static)
+
+        with open(self.log_file, "r") as file:
+            lines = file.readlines()
+
+        content = '\n'.join(lines)
+        log_area.update(content)
+
     def action_next_record(self) -> None:
         if self.current_record_index < self.record_count - 1:
             self.current_record_index += 1
@@ -233,11 +294,22 @@ class TrackerApp(App):
         else:
             self.query_one("#login-email", Input).focus()
 
-    def action_update_data(self) -> None:
-        import subprocess
+    def action_toggle_logs(self) -> None:
+        switcher = self.query_one("#menu-switcher")
+        last_menu = switcher.current
+        switcher.current = "logs" if switcher.current != "logs" else "tracker"
+        self.menu = switcher.current
 
+        if self.menu == "tracker":
+            self.set_focus(None)
+        else:
+            self.query_one("#login-email", Input).focus()
+
+        self.update_log_view()
+
+    def action_update_data(self) -> None:
         # Run the script
-        result = subprocess.run([self.execution_file, "--update"])
+        result = sp.run([self.execution_file, "--update"])
         if result.returncode == 0:
             self._reload_records()
         # obtain_data(self.pass_client, self.cryptograph, self.hash)
@@ -247,7 +319,7 @@ class TrackerApp(App):
 
 if __name__ == '__main__':
     if len(sys.argv) > 1 and sys.argv[1] == "--update":
-        print("Updating...")
+        # log_to_file("Updating...")
         obtain_data(PASS_CLIENT, CRYPTOGRAPH, LOCAL_HASH)
         clean_data()
         sys.exit(0)
