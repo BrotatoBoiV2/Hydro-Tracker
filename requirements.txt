@@ -1,0 +1,8 @@
+textual
+textual_timepiece
+whenever
+nuitka
+selenium
+pandas
+stem
+keyring
