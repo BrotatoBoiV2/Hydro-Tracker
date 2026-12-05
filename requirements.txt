@@ -6,5 +6,5 @@ selenium
 pandas
 stem
 keyring
-argon2
+argon2-cffi
 dotenv
