@@ -22,7 +22,7 @@ cd Hydro-Tracker
 **2. Create a virtual environment & install dependencies.**
 ```bash
 python -m venv .hydro.venv
-source .hydro.venv
+source .hydro.venv/bin/activate
 
 # Install dependencies.
 pip install -r requirements.txt
