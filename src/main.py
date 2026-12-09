@@ -23,7 +23,6 @@ CRYPTOGRAPH = LocalCryptograph()
 SYSTEMD_PATH = Path("~/.config/systemd/user").expanduser()
 
 
-
 class TrackerApp(App):
     CSS = """
     Screen {
@@ -162,7 +161,7 @@ WantedBy=default.target
             # systemctl --user list-timers
 
         except sp.CalledProcessError as e:
-            print("Systemd error:", e.stderr)
+            log_to_file("Systemd error: {e.stderr}")
 
     @on(Button.Pressed, "#save-btn")
     def save_config(self) -> None:

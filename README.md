@@ -33,8 +33,17 @@ pip install -r requirements.txt
 ./install.sh # This will take some time...
 # Not: The securepass server is currently required for use.
 # This can be executed in a seperate terminal.
-./securepass-server
+securepass-server
 
 # Back in original terminal.
-./hydro-tracker
+hydro-tracker
 ```
+
+**NOTE:** If running the binaries do not work, you may need
+to update your PATH by running the following command:
+```bash
+echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.bashrc
+source ~/.bashrc
+```
+This will ensure your PATH always includes your local
+binary path.

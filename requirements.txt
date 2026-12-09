@@ -8,3 +8,4 @@ stem
 keyring
 argon2-cffi
 dotenv
+openpyxl
