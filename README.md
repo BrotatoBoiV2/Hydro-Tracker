@@ -42,6 +42,7 @@ hydro-tracker
 **NOTE:** If running the binaries do not work, you may need
 to update your PATH by running the following command:
 ```bash
+# Replace with your active rc file.
 echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.bashrc
 source ~/.bashrc
 ```
