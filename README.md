@@ -31,6 +31,7 @@ hydro-tracker
 ```
 
 **3. Add to PATH. (If needed)**
+
 **NOTE:** If running the binaries do not work, you may need
 to update your PATH by running the following command:
 ```bash
