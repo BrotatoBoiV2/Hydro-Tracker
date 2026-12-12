@@ -162,9 +162,19 @@ class PasswordClient:
 
         # ~ Initialize the attributes. ~ #
         self.onion_port = 9090
-        self.onion = "iockbh2qzuob2syjgqlk6xkmgse3rnylqr7llakxf3rn7bpxgtctmfid.onion" # Obtain dynamically.
+        self.onion = self._get_address() #"iockbh2qzuob2syjgqlk6xkmgse3rnylqr7llakxf3rn7bpxgtctmfid.onion" # Obtain dynamically.
         self.tor_data = tempfile.mkdtemp()
         self.tor_process = None
+
+    def _get_address(self):
+        address_file = Path("~/.hydro/server.onion").expanduser()
+        address = None
+
+        if address_file.exists():
+            with open(address_file, "r") as file:
+                address = file.read()
+
+        return address
 
     def start_client(self) -> sp.Popen:
         """

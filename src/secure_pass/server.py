@@ -49,7 +49,7 @@ class Server:
         ~ Handles the secure pass API server. ~
 
         Methods:
-            __init__         : Initializr the server.
+            __init__         : Initialize the server.
             start            : Start the API server.
             load_key         : Load the server private key.
             start_listenting : Begin listening for clients
@@ -166,7 +166,11 @@ class Server:
 
             print(f"Saved the key to file: {self.key_file}")
 
-        print(f"Listening on address: {ephemeral.service_id}.onion")
+        address = f"{ephemeral.service_id}.onion"
+        print(f"Listening on address: {address}")
+
+        with open(Path("~/.hydro/server.onion").expanduser(), "w") as file:
+            file.write(address)
 
     def start_listening(self) -> None:
         """
