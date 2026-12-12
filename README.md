@@ -19,16 +19,7 @@ git clone https://github.com/BrotatoBoiV2/Hydro-Tracker
 cd Hydro-Tracker
 ```
 
-**2. Create a virtual environment & install dependencies.**
-```bash
-python -m venv .hydro.venv
-source .hydro.venv/bin/activate
-
-# Install dependencies.
-pip install -r requirements.txt
-```
-
-**3. Install the program and launch it.**
+**2. Install the program and launch it.**
 ```bash
 ./install.sh # This will take some time...
 # Not: The securepass server is currently required for use.
@@ -39,6 +30,7 @@ securepass-server
 hydro-tracker
 ```
 
+**3. Add to PATH. (If needed)**
 **NOTE:** If running the binaries do not work, you may need
 to update your PATH by running the following command:
 ```bash
