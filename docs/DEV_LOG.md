@@ -177,5 +177,15 @@
 
 ---
 
-## TO-DO
+### 2026/12/11
 
+* 02:00
+  - Made the installer automatically handle the virtual
+    environment and implemented a automativ address saver
+    and obtainer within the secure pass API.
+
+---
+
+## TO-DO
+**[!!!]** Refactor the code.
+**[!!!]** Comment and review/clean code.
