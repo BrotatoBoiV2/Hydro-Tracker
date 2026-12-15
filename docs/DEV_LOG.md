@@ -181,7 +181,7 @@
 
 * 02:00
   - Made the installer automatically handle the virtual
-    environment and implemented a automativ address saver
+    environment and implemented a automatic address saver
     and obtainer within the secure pass API.
 
 ---
