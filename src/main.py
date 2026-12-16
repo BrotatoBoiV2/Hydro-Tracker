@@ -172,8 +172,15 @@ WantedBy=default.target
     def save_config(self) -> None:
         login_email = self.query_one("#login-email").value
         login_password = self.query_one("#login-password").value
-        refresh_time = f"{self.query_one("#refresh-time").value}"
+        refresh_time = self.query_one("#refresh-time").value
+        api_address = self.query_one("#api-address").value
+        
         self._save_config_worker(login_email, login_password, refresh_time)
+
+    @on(Button.Pressed, "#refresh-address")
+    def refresh_address(self) -> None:
+        api_input = self.query_one("#api-address", Input)
+        api_input.value = PASS_CLIENT.onion
 
     @work(thread=True, exclusive=True)
     def _save_config_worker(self, login_email: str, login_password: str, refresh_time: str) -> None:
@@ -208,16 +215,14 @@ WantedBy=default.target
 
             with Container(id="settings"):
                 email = self.config.get("Login_Email", "")
-                # enc_password = self.config.get("Login_Password", "")
-                # password = enc_password
-                # if enc_password:
-                #     dec_pass = PASS_CLIENT.send_request("decrypt", enc_password, LOCAL_HASH)
-                #     password = CRYPTOGRAPH.decrypt(dec_pass)
-
                 refresh_time = self.config.get("Refresh_Time", "00:00:00")
 
                 yield Static("Settings", classes="menu-header")
                 
+                with Horizontal():
+                    yield Input(placeholder="API Address", id="api-address", value=PASS_CLIENT.onion)
+                    yield Button("Refresh", id="refresh-address", variant="primary")
+
                 with Horizontal():
                     yield Static("Email       : ")
                     yield Input(placeholder="Login Email", id="login-email", value=email)
