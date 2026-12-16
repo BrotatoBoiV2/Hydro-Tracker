@@ -206,7 +206,6 @@ class PasswordClient:
 
         except Exception as e:
             log_to_file(f"Error with Tor: {e}")
-            exit(1)
 
     def stop_client(self, timeout: float = 5.0) -> None:
         """
@@ -262,12 +261,17 @@ class PasswordClient:
         self.tor_process = self.start_client()
         
         # ~ Create and setup the socket. ~ #
-        sock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
-        sock = socks.socksocket(socket.AF_INET, socket.SOCK_STREAM)
-        sock.set_proxy(socks.SOCKS5, "127.0.0.1", self.onion_port, rdns=True)    
-        sock.settimeout(30)
-        sock.connect((self.onion, 80))
-        sock.send(client_hash.encode('utf-8'))
+        try:
+            sock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+            sock = socks.socksocket(socket.AF_INET, socket.SOCK_STREAM)
+            sock.set_proxy(socks.SOCKS5, "127.0.0.1", self.onion_port, rdns=True)    
+            sock.settimeout(30)
+            sock.connect((self.onion, 80))
+            sock.send(client_hash.encode('utf-8'))
+
+        except Exception as e:
+            log_to_file(e)
+            return "ERROR"
 
         # ~ Obtain the nonce and send the cryptographic ~ #
         # ~ payload, receive the response and close the ~ #

@@ -1,3 +1,4 @@
+#!../.hydro.venv/bin/python
 from datetime import datetime
 import json
 from pathlib import Path
@@ -6,6 +7,7 @@ import subprocess as sp
 import getpass
 
 from textual import on
+from textual import work
 from textual.app import App, ComposeResult
 from textual.binding import Binding
 from textual.containers import Container, Horizontal
@@ -73,8 +75,10 @@ class TrackerApp(App):
         margin-bottom: 1;
     }
 
-    .save-btn {
+    #save-btn {
         width: 5;
+        background: magenta;
+        margin-left: 25;
     }
     """
     BINDINGS = [
@@ -98,6 +102,7 @@ class TrackerApp(App):
         self.log_file = BASE_DIR / "program.log"
         self.config = self._get_config()
         self.menu = "tracker"
+        self.loading_msg = "Loading..."
         self.execution_file = exec_file
 
     def _get_config(self) -> dict:
@@ -168,8 +173,17 @@ WantedBy=default.target
         login_email = self.query_one("#login-email").value
         login_password = self.query_one("#login-password").value
         refresh_time = f"{self.query_one("#refresh-time").value}"
+        self._save_config_worker(login_email, login_password, refresh_time)
+
+    @work(thread=True, exclusive=True)
+    def _save_config_worker(self, login_email: str, login_password: str, refresh_time: str) -> None:
         safe_pass = CRYPTOGRAPH.encrypt(login_password)
         enc_pass = PASS_CLIENT.send_request("encrypt", safe_pass, LOCAL_HASH)
+
+        if not enc_pass or enc_pass == "ERROR":
+            self.call_from_thread(self.notify, "Failed to encrypt password.", severity="error")
+            return
+
         data = {
             "Login_Email": login_email,
             "Login_Password": enc_pass,
@@ -179,8 +193,9 @@ WantedBy=default.target
         with open(self.config_file, "w") as file:
             json.dump(data, file, indent=4)
 
-        self._get_config()
+        self.config = self._get_config()
         self.create_daemon(refresh_time, self.execution_file)
+        self.call_from_thread(self.notify, "Settings saved.")
         
     def compose(self) -> ComposeResult:
         yield Header()
@@ -193,11 +208,11 @@ WantedBy=default.target
 
             with Container(id="settings"):
                 email = self.config.get("Login_Email", "")
-                enc_password = self.config.get("Login_Password", "")
-                password = enc_password
-                if enc_password:
-                    dec_pass = PASS_CLIENT.send_request("decrypt", enc_password, LOCAL_HASH)
-                    password = CRYPTOGRAPH.decrypt(dec_pass)
+                # enc_password = self.config.get("Login_Password", "")
+                # password = enc_password
+                # if enc_password:
+                #     dec_pass = PASS_CLIENT.send_request("decrypt", enc_password, LOCAL_HASH)
+                #     password = CRYPTOGRAPH.decrypt(dec_pass)
 
                 refresh_time = self.config.get("Refresh_Time", "00:00:00")
 
@@ -209,11 +224,13 @@ WantedBy=default.target
 
                 with Horizontal():
                     yield Static("Password    : ")
-                    yield Input(password=True, placeholder="Login Password", id="login-password", value=password)
+                    yield Input(password=True, placeholder="Login Password", id="login-password", value="")
                 
                 with Horizontal():
                     yield Static("Update Time : ")
                     yield TimePicker(Time(refresh_time), id="refresh-time")
+
+                yield Static("Loading...", id="loading-message")
 
                 yield Button("Save!", id="save-btn", variant="primary")
 
@@ -232,6 +249,34 @@ WantedBy=default.target
 
     def on_mount(self) -> None:
         self.update_record_view()
+        self._load_saved_password()
+
+    @work(thread=True, exclusive=True)
+    def _load_saved_password(self) -> None:
+        loading_msg = self.query_one("#loading-message", Static)
+        self.call_from_thread(loading_msg.update, "Loading password...")
+
+        enc_password = self.config.get("Login_Password", "")
+
+        if not enc_password:
+            return
+
+        dec_pass = PASS_CLIENT.send_request("decrypt", enc_password, LOCAL_HASH)
+
+        if not dec_pass or dec_pass == "ERROR":
+            self.call_from_thread(self.notify, "Could not decrypt saved password.", severity="warning")
+            return
+
+        password = CRYPTOGRAPH.decrypt(dec_pass)
+        self.call_from_thread(self._set_password_input, password)
+
+        self.call_from_thread(loading_msg.update, "Loading finished!")
+
+    def _set_password_input(self, password: str) -> None:
+        password_input = self.query_one("#login-password", Input)
+
+        if not password_input.has_focus:
+            password_input.value = password
 
     def update_record_view(self) -> None:
         header = self.query_one("#tracker-header", Static)
@@ -306,22 +351,32 @@ WantedBy=default.target
 
         self.update_log_view()
 
+    @work(thread=True, exclusive=True)
     def action_update_data(self) -> None:
-        # Run the script
-        result = sp.run([self.execution_file, "--update"])
-        if result.returncode == 0:
-            self._reload_records()
-        # obtain_data(self.pass_client, self.cryptograph, self.hash)
-        # clean_data()
+        self.call_from_thread(self.notify, "Updating Hydro data in background...")
+        try:
+            obtain_data(PASS_CLIENT, CRYPTOGRAPH, LOCAL_HASH)
+            clean_data()
+        except Exception as e:
+            log_to_file(f"Update error: {e}\n")
+            self.call_from_thread(self.notify, "Update failed; check logs.", severity="error")
+            return
 
+        self.call_from_thread(self._reload_records)
+        self.call_from_thread(self.notify, "Hydro records updated.")
 
+    
+    def _update_data(self):
+        obtain_data(PASS_CLIENT, CRYPTOGRAPH, LOCAL_HASH)
+        clean_data()
+
+    def run_update_data(self):
+        self._update_data()
 
 if __name__ == '__main__':
     if len(sys.argv) > 1 and sys.argv[1] == "--update":
-        # log_to_file("Updating...")
         obtain_data(PASS_CLIENT, CRYPTOGRAPH, LOCAL_HASH)
         clean_data()
-        sys.exit(0)
+        # sys.exit(0)
 
-    exec_file = sys.argv[0]
-    TrackerApp(exec_file).run()
+    TrackerApp(sys.argv[0]).run()

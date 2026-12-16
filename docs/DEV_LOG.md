@@ -186,6 +186,23 @@
 
 ---
 
+### 2026/12/16
+
+* 06:05
+  - Had API calls shifted to background threads to visually
+    speed up the program, and allow to use it while data
+    processes.
+
+---
+
 ## TO-DO
+***SecurePass API***
+**[!!!]** Have a user interface menu.
+
+***Hydro Tracker***
+**[!!!!!]** Have API calls be asynchronous (or background threaded)
+**[!!!]** Make the log section more user friendly. (+Scrollable)
 **[!!!]** Refactor the code.
 **[!!!]** Comment and review/clean code.
+**[!!]** Add the securepasses API address to settings.
+**[!]** Have binaries use hyphens instead of underscores.

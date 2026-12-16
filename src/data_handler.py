@@ -19,7 +19,6 @@ BASE_DIR.mkdir(parents=True, exist_ok=True)
 SYSTEMD_PATH = "/etc/systemd/system/"
 SECURE_PASS_BIN = Path(__file__).parent / "lib/secure_pass"
     
-
 def obtain_data(pass_client, cryptograph, hash):
     config_path = BASE_DIR / "config.json"
     if not config_path.exists():
@@ -93,7 +92,6 @@ def convert_data():
     df[date_col] = pd.to_datetime(df[date_col], unit='ms').dt.strftime('%Y-%m-%d')
     df = df.dropna(subset=[date_col])
     df.to_json(BASE_DIR / 'dirty_bill.json', orient='records', indent=4)
-
 
 def clean_data():
     log_to_file("Cleaning....")
