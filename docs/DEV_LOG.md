@@ -204,6 +204,8 @@
 ---
 
 ## TO-DO
+**[!!!]** Update the README file.
+
 ***SecurePass API***
 **[!]** Make the menu look better. (Maybe textual)
 
