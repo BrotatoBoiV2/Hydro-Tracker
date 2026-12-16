@@ -32,6 +32,8 @@ If not, see <https://www.gnu.org/licenses/>
 
 # ~ Standard Imports. ~ #
 import socket
+import os
+import sys
 from pathlib import Path
 import json
 from threading import Thread
@@ -43,6 +45,12 @@ from stem.control import Controller
 from password_handler import SecurePass
 from nonce_handler import NonceDatabase
 
+
+def clear():
+    os.system("clear" if sys.platform != "nt" else "cls")
+
+def wait():
+    input("Press ENTER to continue...")
 
 class Server:
     """
@@ -84,6 +92,7 @@ class Server:
         self.server_host = '127.0.0.1'
         self.sock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
         self.tor_process = None
+        self.address = None
 
         # ~ Start the API server. ~ #
         self.start()
@@ -106,11 +115,39 @@ class Server:
                 controller.authenticate()
 
                 self.load_key(controller)
-                self.start_listening()
+                Thread(target=self.start_listening, daemon=True).start()
+                self.main_menu(controller)
+
 
         # ~ An error has occurred! ~ #
         except Exception as err:
             print(f"Tor Controller Error: {err}")
+
+    def display_info(self):
+        print(f"Address: {self.address}")
+        print(f"Server Port: {self.server_port}")
+        print(f"Onion Port: {self.onion_port}")
+
+    def main_menu(self, controller):
+        wait()
+        clear()
+
+        while True:
+            cmd = input(">>> ")
+
+            if cmd == "/quit":
+                break
+            elif cmd == "/info":
+                self.display_info()
+            elif cmd == "/reload":
+                print("Reload work in progress!")
+            elif cmd == "/regenerate":
+                os.remove(self.key_file)
+                self.load_key(controller)
+            else:
+                print("Unknown command!")
+
+            wait()
 
     def load_key(self, controller: Controller) -> None:
         """
@@ -166,11 +203,11 @@ class Server:
 
             print(f"Saved the key to file: {self.key_file}")
 
-        address = f"{ephemeral.service_id}.onion"
-        print(f"Listening on address: {address}")
+        self.address = f"{ephemeral.service_id}.onion"
+        print(f"Listening on address: {self.address}")
 
         with open(Path("~/.hydro/server.onion").expanduser(), "w") as file:
-            file.write(address)
+            file.write(self.address)
 
     def start_listening(self) -> None:
         """
@@ -191,9 +228,10 @@ class Server:
                 
                 # Spawn a separate thread for each client connection 
                 # so the main loop can immediately accept new connections.
-                client_thread = Thread(target=self.handle_client, args=(client,))
-                client_thread.daemon = True
-                client_thread.start()
+                client_thread = Thread(
+                    target=self.handle_client,
+                    args=(client,),
+                    daemon=True).start()
 
             except Exception as err:
                 print(f"Server socket accept error: {err}")
