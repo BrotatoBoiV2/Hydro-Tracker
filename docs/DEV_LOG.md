@@ -193,15 +193,22 @@
     speed up the program, and allow to use it while data
     processes.
 
+* 15:44
+  - Added a basic menu to the secure password API server
+    program.
+
+* 16:07
+  - Added the API address in the settings of the Hydro
+    Tracker app.
+
 ---
 
 ## TO-DO
 ***SecurePass API***
-**[!!!]** Have a user interface menu.
+**[!]** Make the menu look better. (Maybe textual)
 
 ***Hydro Tracker***
+**[!!!!!!]** Verify if the address saves to the file.
 **[!!!]** Make the log section more user friendly. (+Scrollable)
 **[!!!]** Refactor the code.
 **[!!!]** Comment and review/clean code.
-**[!!]** Add the securepasses API address to settings.
-**[!]** Have binaries use hyphens instead of underscores.
