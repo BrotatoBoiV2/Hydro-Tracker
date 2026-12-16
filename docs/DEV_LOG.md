@@ -200,7 +200,6 @@
 **[!!!]** Have a user interface menu.
 
 ***Hydro Tracker***
-**[!!!!!]** Have API calls be asynchronous (or background threaded)
 **[!!!]** Make the log section more user friendly. (+Scrollable)
 **[!!!]** Refactor the code.
 **[!!!]** Comment and review/clean code.
