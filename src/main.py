@@ -1,4 +1,3 @@
-#!../.hydro.venv/bin/python
 from datetime import datetime
 import json
 from pathlib import Path
@@ -174,7 +173,7 @@ WantedBy=default.target
         login_password = self.query_one("#login-password").value
         refresh_time = self.query_one("#refresh-time").value
         api_address = self.query_one("#api-address").value
-        
+
         self._save_config_worker(login_email, login_password, refresh_time)
 
     @on(Button.Pressed, "#refresh-address")
