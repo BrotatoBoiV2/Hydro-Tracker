@@ -171,7 +171,7 @@ WantedBy=default.target
     def save_config(self) -> None:
         login_email = self.query_one("#login-email").value
         login_password = self.query_one("#login-password").value
-        refresh_time = self.query_one("#refresh-time").value
+        refresh_time = f'{self.query_one("#refresh-time").value}'
         api_address = self.query_one("#api-address").value
 
         self._save_config_worker(login_email, login_password, refresh_time)
