@@ -203,6 +203,12 @@
 
 ---
 
+## Notes
+
+Securepass server always needs to be running.
+Add messages for notifying background processes.
+I need A LOT of error handling and edge-case checking...
+
 ## TO-DO
 **[!!!]** Update the README file.
 
