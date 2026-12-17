@@ -2,10 +2,25 @@
 
 ***NOTE:*** This project is in active development!
 
-A simple tool for tracking hydro usage gathered from the
-hydro ottawa dashboard. Using a dual-system to obtain and
-display the usage data. This allows for quick and simple
-hydro usage viewing.
+A lightweight utility for viewing Hydro Ottawa electricity
+usage. It provides quick, simple data retrieval without the
+manual logins and slow load times that the official app
+suffers from.
+
+## Architecture
+
+The entire program works off of modulated services that
+work in tandem to acheive a simple electricity usage
+experience.
+
+The following are a list of modules within:
+* **Hydro Daemon:** A background service that obtains an
+updated record of the current usage.
+* **Hydro Tracker:** The main program that allows viewing
+the information that was obtained by the daemon.
+* **SecurePass:** A local privacy module designed to allow
+saving a password in file without risking sensitive
+credentials.
 
 ---
 
