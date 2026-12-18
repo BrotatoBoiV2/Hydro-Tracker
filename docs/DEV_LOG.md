@@ -205,9 +205,10 @@
 
 ## Notes
 
-Securepass server always needs to be running.
-Add messages for notifying background processes.
-I need A LOT of error handling and edge-case checking...
+* Securepass server always needs to be running. This causes
+hiccups when using the cryptograph tool.
+* Add messages for notifying background processes.
+* I need A LOT of error handling and edge-case checking...
 
 ## TO-DO
 **[!!!]** Update the README file.
