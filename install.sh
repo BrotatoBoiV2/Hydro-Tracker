@@ -13,9 +13,9 @@ pip install -r requirements.txt
 
 # ~~~ Compile and install the binaries. ~~~ #
 # ~ Secure Password API Server Binary. ~ #
-nuitka --standalone --output-dir=build src/secure_pass/server.py --onefile -o securepass-server
-mv build/securepass-server ~/.local/bin/
+PYTHONPATH=src nuitka --onefile --output-dir=build -o securepass src/secure_pass/server.py
+mv build/securepass ~/.local/bin/
 
 # ~ Hydro Tracker Program Binary. ~ #
-nuitka --standalone --output-dir=build src/main.py --onefile -o hydro-tracker
+PYTHONPATH=src nuitka --onefile --output-dir=build -o hydro-tracker src/main.py
 mv build/hydro-tracker ~/.local/bin/
