@@ -44,13 +44,7 @@ from stem.control import Controller
 # ~ Custom Imports. ~ #
 from password_handler import SecurePass
 from nonce_handler import NonceDatabase
-
-
-def clear():
-    os.system("clear" if sys.platform != "nt" else "cls")
-
-def wait():
-    input("Press ENTER to continue...")
+from utils import wait, clear
 
 class Server:
     """
