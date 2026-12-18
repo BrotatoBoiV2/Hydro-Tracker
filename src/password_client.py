@@ -201,7 +201,7 @@ class PasswordClient:
             
             # print("Tor connected. Waiting for circuits to stabilize...")
             sleep(20)
-            
+            log_to_file(f"Created process {tor_process}")
             return tor_process
 
         except Exception as e:
@@ -259,6 +259,8 @@ class PasswordClient:
         """
 
         self.tor_process = self.start_client()
+
+        log_to_file(f"{action}ing on {self.onion} with tor {self.tor_process}")
         
         # ~ Create and setup the socket. ~ #
         try:
@@ -270,7 +272,7 @@ class PasswordClient:
             sock.send(client_hash.encode('utf-8'))
 
         except Exception as e:
-            log_to_file(e)
+            log_to_file(str(e))
             return "ERROR"
 
         # ~ Obtain the nonce and send the cryptographic ~ #
