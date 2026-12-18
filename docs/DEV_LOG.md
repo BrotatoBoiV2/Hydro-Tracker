@@ -205,8 +205,9 @@
 
 ## Notes
 
-* Securepass server always needs to be running. This causes
-hiccups when using the cryptograph tool.
+* Securepass server always needs to be running.
+* Need to have tTor processes shut down gracefully do there
+  are no zombie children causing issues with connections.
 * Add messages for notifying background processes.
 * I need A LOT of error handling and edge-case checking...
 
