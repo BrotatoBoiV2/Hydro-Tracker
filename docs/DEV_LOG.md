@@ -206,7 +206,7 @@
 ## Notes
 
 * Securepass server always needs to be running.
-* Need to have tTor processes shut down gracefully do there
+* Need to have Tor processes shut down gracefully so there
   are no zombie children causing issues with connections.
 * Add messages for notifying background processes.
 * I need A LOT of error handling and edge-case checking...
