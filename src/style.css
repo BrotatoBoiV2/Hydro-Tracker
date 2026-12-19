@@ -1,0 +1,53 @@
+Screen {
+    align: center middle;
+}
+
+#tracker-menu {
+    color: magenta;
+    width: 70;
+    height: 30;
+    border: round red;
+    padding: 1 2;
+    background: black;
+}
+
+#tracker-footer {
+    height: 10;
+    content-align: left middle;
+    text-style: bold;
+    color: magenta;
+    border-top: dashed lime;
+}
+
+#menu-switcher {
+    width: 70;
+    height: 30;
+    border: round red;
+    padding: 1 2;
+    background: black;
+}
+
+Horizontal Static {
+    width: auto;
+}
+
+Input {
+    margin-left: 10;
+    width: 40;
+}
+
+TimePicker {
+    margin-left: 10;
+    width: 40;
+}
+
+Horizontal {
+    height: 3;
+    margin-bottom: 1;
+}
+
+#save-btn {
+    width: 5;
+    background: magenta;
+    margin-left: 25;
+}
