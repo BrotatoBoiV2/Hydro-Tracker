@@ -221,7 +221,7 @@
 ### 2026/12/21
 
 * 18:35
-  - File stamped the source files.
+    - File stamped the source files.
 
 ---
 
