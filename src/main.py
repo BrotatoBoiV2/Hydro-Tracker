@@ -259,6 +259,6 @@ if __name__ == '__main__':
     if len(sys.argv) > 1 and sys.argv[1] == "--update":
         obtain_data(PASS_CLIENT, CRYPTOGRAPH, LOCAL_HASH)
         clean_data()
-        exit(0)
+        sys.exit(0)
     else:
         TrackerApp(sys.argv[0]).run()

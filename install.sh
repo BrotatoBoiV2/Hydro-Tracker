@@ -17,5 +17,5 @@ PYTHONPATH=src nuitka --onefile --output-dir=build -o securepass src/secure_pass
 mv build/securepass ~/.local/bin/
 
 # ~ Hydro Tracker Program Binary. ~ #
-PYTHONPATH=src nuitka --onefile --output-dir=build -o hydro-tracker src/main.py
+PYTHONPATH=src nuitka --onefile --include-data-files=src/style.css=style.css --output-dir=build -o hydro-tracker src/main.py
 mv build/hydro-tracker ~/.local/bin/
