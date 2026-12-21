@@ -1,13 +1,12 @@
-
 """
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-    Programmer: Aaron "A.J" Cassell. (@BrotatoBoi)
-              Program Name: Hydro Tracker.
-Description: A tool for tracking hydro usage from the
-             official Hydro Ottawa portal.
-
-File: password_client.py             Date: 2026/10/28
-                Version: 0.1.1-2026.10.28
+           Programmer: Aaron "A.J." Cassell.
+              Program Name: Hydro-Tracker.
+  Description: A useful tool for viewing electricity usage
+               within a Hydro Ottawa account.
+                File: password_client.py
+                    Date: 2026/10/28
+                Version: 0.6.0-2026/12/21
 ===========================================================
 
         Copyright (C) 2026 BrotatoBoi.

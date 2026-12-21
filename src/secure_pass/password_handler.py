@@ -1,12 +1,12 @@
 """
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-    Programmer: Aaron "A.J" Cassell. (@BrotatoBoi)
-              Program Name: Secure Pass.
-Description: A custom password encryption API server for 
-             saving sensitive data to file.
-
-File: password_handler.py        Date: 2026/10/19
-                Version: 0.1.1-2026.10.27
+           Programmer: Aaron "A.J." Cassell.
+              Program Name: Hydro-Tracker.
+  Description: A useful tool for viewing electricity usage
+               within a Hydro Ottawa account.
+         File: secure_pass/password_handler.py
+                    Date: 2026/10/19
+                Version: 0.6.0-2026/12/21
 ===========================================================
 
         Copyright (C) 2026 BrotatoBoi.

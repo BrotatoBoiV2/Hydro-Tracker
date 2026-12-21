@@ -1,3 +1,35 @@
+"""
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+           Programmer: Aaron "A.J." Cassell.
+              Program Name: Hydro-Tracker.
+  Description: A useful tool for viewing electricity usage
+               within a Hydro Ottawa account.
+                      File: main.py
+                    Date: 2026/12/16
+                Version: 0.6.0-2026/12/21
+===========================================================
+
+        Copyright (C) 2026 BrotatoBoi.
+
+This program is free software: you can redistribute it
+and/or modify it under the terms of the GNU Affero 
+General Public License as published by the Free
+Software Foundation, either version 3 of the License, or
+(at your option) any later version.
+
+This program is distributed in the hope that it will be
+useful, but WITHOUT ANY WARRANTY; without even the implied
+warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR
+PURPOSE.  See the GNU Affero General Public License for
+more details.
+
+You should have received a copy of the GNU Affero General
+Public License along with this program.
+If not, see <https://www.gnu.org/licenses/>
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+"""
+
+
 # ~ System imports. ~ #
 from datetime import datetime
 import json
@@ -22,8 +54,6 @@ from utils import log_to_file
 from backend import AppBackend, PASS_CLIENT, CRYPTOGRAPH, LOCAL_HASH
 
 
-
-
 class TrackerApp(App):
     """
 
@@ -46,16 +76,10 @@ class TrackerApp(App):
 
         super().__init__()
 
-        
         self.backend = AppBackend(self, exec_file)
         self.backend.reload_records()
         self.menu = "tracker"
         self.loading_msg = "Loading..."
-
-    
-
-    
-    
 
     @on(Button.Pressed, "#save-btn")
     def save_config(self) -> None:
@@ -78,8 +102,6 @@ class TrackerApp(App):
 
         api_input = self.query_one("#api-address", Input)
         api_input.value = PASS_CLIENT.onion
-
-    
         
     def compose(self) -> ComposeResult:
         """
@@ -124,8 +146,6 @@ class TrackerApp(App):
                 yield Static(id="log-area")
 
         yield Footer()
-
-    
 
     def on_mount(self) -> None:
         """
@@ -252,11 +272,10 @@ class TrackerApp(App):
         self.backend.update_log_view(self.query_one("#log-area", Static))
 
 
-
 # ~ Run as the main program. ~ #
 if __name__ == '__main__':
     # ~ Check to update data or just run the program. ~ #
-    if len(sys.argv) > 1 and sys.argv[1] == "--update":
+    if len(sys.argv) > 1 and sys.argv[1] == "--update": # Maybe change to argparse?
         obtain_data(PASS_CLIENT, CRYPTOGRAPH, LOCAL_HASH)
         clean_data()
         sys.exit(0)
